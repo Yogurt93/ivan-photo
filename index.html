@@ -3,12 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Иван — фотограф в Пскове · Портфолио и съёмки</title>
-  <meta name="description" content="Городские фотографии Ивана и фотопрогулки по Пскову. Портреты, съёмки для двоих, друзей и проектов. Посмотри работы и обсуди свою идею в Telegram.">
+  <title>Иван — фотограф в Пскове | Живые прогулочные съёмки</title>
+  <meta name="description" content="Псков тебе к лицу. Прогулочные фотосессии, на которых можно быть собой — без зажатых поз и лишнего пафоса.">
   <meta name="theme-color" content="#f9f8f4">
-  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <meta property="og:title" content="Иван — фотограф в Пскове">
-  <meta property="og:description" content="Городские фотографии, портреты и съёмки для двоих, друзей и проектов.">
+  <link rel="canonical" href="https://yogurt93.github.io/ivan-photo/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231d1c19%22%2F%3E%3Cpath%20d%3D%22M6%2012V6h6m8%200h6v6m0%208v6h-6m-8%200H6v-6%22%20fill%3D%22none%22%20stroke%3D%22%23f9f8f4%22%20stroke-width%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%224%22%20fill%3D%22%23e54a23%22%2F%3E%3C%2Fsvg%3E">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yogurt93.github.io/ivan-photo/">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Иван — фотограф в Пскове | Живые прогулочные съёмки">
+  <meta property="og:description" content="Псков тебе к лицу. Прогулочные фотосессии, на которых можно быть собой — без зажатых поз и лишнего пафоса.">
+  <meta property="og:image" content="https://yogurt93.github.io/ivan-photo/images/photo-7.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="855">
+  <meta property="og:image:alt" content="Чайка на перилах над голубыми сугробами">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Иван — фотограф в Пскове | Живые прогулочные съёмки">
+  <meta name="twitter:description" content="Псков тебе к лицу. Прогулочные фотосессии, на которых можно быть собой — без зажатых поз и лишнего пафоса.">
+  <meta name="twitter:image" content="https://yogurt93.github.io/ivan-photo/images/photo-7.jpg">
+  <meta name="twitter:image:alt" content="Чайка на перилах над голубыми сугробами">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body id="top">
@@ -35,6 +51,7 @@
     </symbol>
   </svg>
   <a class="skip" href="#portfolio">К портфолио</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="logo" aria-label="Иван — в начало">
@@ -275,6 +292,38 @@
       </div>
     </section>
 
+    <section class="section checklist-section container" id="checklist" aria-labelledby="checklistTitle">
+      <div class="checklist-intro">
+        <h2 class="section-title" id="checklistTitle">Перед <em>прогулкой</em></h2>
+        <p>Пять простых вещей, чтобы съёмка прошла легко, а кадры получились живыми.</p>
+      </div>
+      <label class="check-card">
+        <input type="checkbox">
+        <span class="check-title">Одежда без лишнего шума</span>
+        <span class="check-text">Однотонные вещи и спокойные оттенки смотрятся в кадре гораздо выигрышнее крупных логотипов.</span>
+      </label>
+      <label class="check-card">
+        <input type="checkbox">
+        <span class="check-title">Удобная обувь</span>
+        <span class="check-text">Мы будем много гулять по брусчатке и паркам Пскова, поэтому комфорт важнее каблуков.</span>
+      </label>
+      <label class="check-card">
+        <input type="checkbox">
+        <span class="check-title">Своя деталь или реквизит</span>
+        <span class="check-text">Стаканчик кофе, книга, наушники или плёночный фотоаппарат отлично занимают руки.</span>
+      </label>
+      <label class="check-card">
+        <input type="checkbox">
+        <span class="check-title">Запас времени 10 минут</span>
+        <span class="check-text">Лучше прийти чуть заранее, чтобы выдохнуть, познакомиться и настроиться.</span>
+      </label>
+      <label class="check-card">
+        <input type="checkbox">
+        <span class="check-title">Никакой зубрежки поз</span>
+        <span class="check-text">Не нужно репетировать перед зеркалом, всё подскажу и покажу прямо на месте.</span>
+      </label>
+    </section>
+
     <section class="section faq-section container" id="faq" aria-labelledby="faqTitle">
       <h2 class="section-title" id="faqTitle">Частые <em>вопросы</em></h2>
       <div class="faq-list">
@@ -319,8 +368,29 @@
         <h2 class="section-title" id="contactsTitle">Пойдём <em>снимать?</em></h2>
         <p>Напиши, кого хочется снять и когда тебе удобно. Предложу места, расскажу о стоимости и свободных датах.</p>
         <p>А если идеи пока нет, начни с «Привет, хочу на съёмку».</p>
+        <div class="booking" hidden>
+          <div class="booking-row" role="group" aria-labelledby="formatLabel" data-field="format">
+            <span class="booking-label" id="formatLabel">Формат</span>
+            <div class="booking-options">
+              <button type="button" class="booking-chip" aria-pressed="false">Соло</button>
+              <button type="button" class="booking-chip" aria-pressed="false">Вдвоём</button>
+              <button type="button" class="booking-chip" aria-pressed="false">Свои люди</button>
+              <button type="button" class="booking-chip" aria-pressed="false">В деле</button>
+            </div>
+          </div>
+          <div class="booking-row" role="group" aria-labelledby="locationLabel" data-field="location">
+            <span class="booking-label" id="locationLabel">Локация</span>
+            <div class="booking-options">
+              <button type="button" class="booking-chip" aria-pressed="false">Кремль и набережная</button>
+              <button type="button" class="booking-chip" aria-pressed="false">Финский парк</button>
+              <button type="button" class="booking-chip" aria-pressed="false">Старый центр</button>
+              <button type="button" class="booking-chip" aria-pressed="false">Вечерние огни</button>
+              <button type="button" class="booking-chip" aria-pressed="false">На твой вкус</button>
+            </div>
+          </div>
+        </div>
         <div class="cta-actions">
-          <a href="https://t.me/solaynohka" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <a id="bookingLink" href="https://t.me/solaynohka?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D1%81%D1%8A%D1%91%D0%BC%D0%BA%D1%83" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
             <svg class="icon" aria-hidden="true"><use href="#telegram"/></svg> Написать в Telegram
           </a>
           <div class="handle">
