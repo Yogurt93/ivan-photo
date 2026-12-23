@@ -146,26 +146,64 @@ window.addEventListener("scroll", highlightSection, { passive: true });
 window.addEventListener("resize", highlightSection);
 highlightSection();
 
-const copyButton = byId("copyHandleBtn");
-const handle = byId("tgHandle");
-const copyStatus = byId("copyStatus");
-let messageTimer;
-copyButton.hidden = false;
-copyButton.addEventListener("click", async () => {
-  clearTimeout(messageTimer);
-  let copied = false;
-  try {
-    await navigator.clipboard.writeText(handle.textContent.trim());
-    copied = true;
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(handle);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    try { copied = document.execCommand("copy"); } catch { /* Ник остаётся выделенным. */ }
-    if (copied) selection.removeAllRanges();
+// Без JavaScript ответы остаются видимыми. Каждый вопрос раскрывается независимо.
+for (const question of document.querySelectorAll(".faq-question")) {
+  const panel = byId(question.getAttribute("aria-controls"));
+  function setExpanded(expanded) {
+    question.setAttribute("aria-expanded", String(expanded));
+    panel.inert = !expanded;
   }
-  copyStatus.textContent = copied ? "Ник скопирован" : "Скопируй выделенный ник";
-  messageTimer = setTimeout(() => { copyStatus.textContent = ""; }, 2400);
-});
+  setExpanded(false);
+  question.disabled = false;
+  question.addEventListener("click", () => {
+    panel.classList.add("is-interactive");
+    setExpanded(panel.inert);
+  });
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Запасной вариант для браузеров без доступа к Clipboard API.
+    const active = document.activeElement;
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.readOnly = true;
+    field.className = "visually-hidden";
+    document.body.append(field);
+    try {
+      field.focus({ preventScroll: true });
+      field.select();
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    } finally {
+      field.remove();
+      active?.focus({ preventScroll: true });
+    }
+  }
+}
+
+for (const button of document.querySelectorAll("[data-copy]")) {
+  const label = button.querySelector("span");
+  const isSite = button.dataset.copy === "site";
+  button.dataset.label = label.textContent;
+  button.dataset.feedback = isSite ? "Ссылка скопирована ✓" : "Ник скопирован ✓";
+  button.hidden = false;
+  let resetTimer;
+  button.addEventListener("click", async () => {
+    const value = isSite
+      ? window.location.origin + window.location.pathname
+      : byId("tgHandle").textContent.trim();
+    const copied = await copyText(value);
+    clearTimeout(resetTimer);
+    label.textContent = copied ? button.dataset.feedback : "Не скопировано";
+    button.classList.toggle("is-copied", copied);
+    resetTimer = setTimeout(() => {
+      button.classList.remove("is-copied");
+      label.textContent = button.dataset.label;
+    }, 2000);
+  });
+}

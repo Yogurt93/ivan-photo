@@ -363,7 +363,8 @@ button {
 }
 .about-photo-frame { aspect-ratio: 4 / 5; }
 .about-content .section-title { margin: 24px 0; }
-.about-text, .format-text p, .contacts-section p {
+.about-text, .format-text p, .contacts-section p,
+.locations-section p, .faq-answer p {
   color: #474742;
   font-size: clamp(16px,1.2vw,19px);
   line-height: 1.65;
@@ -413,6 +414,74 @@ button {
 .format-text p { font-size: clamp(15px, 1.08vw, 17px); margin-block: 14px 18px; }
 .format-text a { margin-top: auto; padding-right: 6px; font-size: 14px; }
 
+/* Локации */
+.locations-section { background: #eaece5; }
+.locations-section .section-head p { max-width: 32em; }
+.locations-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px clamp(24px, 2.45vw, 40px);
+}
+.location-card {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  border-top: 1px solid var(--line);
+  padding-top: clamp(24px, 2.45vw, 40px);
+}
+.location-card .icon { stroke-width: 1.65; }
+.location-card h3 {
+  font: 600 clamp(32px, 2.45vw, 40px)/1.04 var(--title);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.location-card p { font-size: clamp(15px, 1.08vw, 17px); }
+
+/* Частые вопросы */
+.faq-section {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: clamp(25px, 2.45vw, 40px);
+}
+.faq-section .section-title { max-width: 7em; }
+.faq-list { border-bottom: 1px solid var(--line); }
+.faq-item { border-top: 1px solid var(--line); }
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  padding-block: clamp(18px, 1.55vw, 26px);
+  text-align: left;
+  font-size: clamp(16px, 1.27vw, 21px);
+  line-height: 1.45;
+  font-weight: 650;
+  transition: color var(--ease);
+}
+.faq-question:disabled { cursor: auto; }
+.faq-question:enabled::after {
+  content: "";
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #bdbcb5;
+  border-radius: 50%;
+  background: linear-gradient(currentColor, currentColor) center / 14px 1.5px no-repeat,
+              linear-gradient(currentColor, currentColor) center / 1.5px 14px no-repeat;
+  transition: background-size var(--ease), border-color var(--ease);
+}
+.faq-question[aria-expanded="true"]::after {
+  color: var(--accent);
+  border-color: currentColor;
+  background-size: 14px 1.5px, 1.5px 0;
+}
+.faq-answer { display: grid; grid-template-rows: 1fr; }
+.faq-answer.is-interactive { transition: grid-template-rows var(--ease); }
+.faq-answer[inert] { grid-template-rows: 0fr; }
+.faq-answer > div { overflow: hidden; }
+.faq-answer p { max-width: 38em; padding-bottom: 24px; }
+
 /* Контакты */
 .contacts-section {
   background: #e7edf2;
@@ -422,12 +491,35 @@ button {
 .contacts-section .section-title { font-size: clamp(61px,7vw,114px); margin-bottom: 26px; }
 .contacts-section p { max-width: 35em; margin: 4px auto; text-wrap: balance; }
 .cta-actions { justify-content: center; }
-.handle { display: flex; align-items: center; position: relative; font-weight: 650; }
-#tgHandle { user-select: all; }
-.copy-btn { display: grid; width: 44px; height: 44px; place-items: center; }
-#copyStatus { position: absolute; top: 100%; width: 100%; font-size: 13px; }
+.handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0 20px;
+  flex-wrap: wrap;
+  font-weight: 650;
+}
+.tg-name { user-select: all; color: var(--ink); }
+.copy-btn {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color var(--ease);
+}
+/* Оба состояния занимают одинаковое место, чтобы не сдвигать соседние кнопки. */
+.copy-btn span, .copy-btn::before, .copy-btn::after { grid-area: 1 / 2; text-align: left; }
+.copy-btn::before, .copy-btn::after { visibility: hidden; }
+.copy-btn::before { content: attr(data-label); }
+.copy-btn::after { content: attr(data-feedback); }
+.copy-btn .icon { grid-area: 1 / 1; }
+.copy-btn.is-copied { color: #b83c1e; }
 .footer-inner { min-height: 92px; gap: 15px; font-size: 14px; color: var(--muted); font-weight: 550; }
-.footer-inner span { color: var(--accent); margin: 0 8px; }
+.footer-inner p span { color: var(--accent); margin: 0 8px; }
 
 /* Полноэкранный просмотр */
 html:has(.lightbox[open]) { overflow: hidden; }
@@ -467,7 +559,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 #lightboxNext { right: 3vw; }
 
 @media (hover: hover) {
-  .main-nav a:hover, .text-link:hover, .copy-btn:hover { color: #bb3818; }
+  .main-nav a:hover, .text-link:hover, .copy-btn:hover, .faq-question:enabled:hover { color: #bb3818; }
   .text-link:hover .diagonal, .btn-primary:hover .diagonal { translate: 2px -2px; }
   .text-link:hover .down { translate: 0 3px; }
   .text-link:hover .up { translate: 0 -3px; }
@@ -489,6 +581,8 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .hero-frame { aspect-ratio: 1.16; }
   .about-grid { column-gap: 6vw; }
   .formats-grid { column-gap: 28px; }
+  .locations-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+  .location-card:nth-child(n+3) { margin-top: 18px; }
   .format-card { gap: 18px; }
 }
 @media (max-width: 945px) {
@@ -501,6 +595,10 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .format-media { min-height: 170px; }
   .about-grid { grid-template-columns: 40% 1fr; }
   .about-text { font-size: 15px; }
+  .faq-section { grid-template-columns: 1fr; }
+  .faq-section .section-title { max-width: none; }
+  .footer-inner { flex-wrap: wrap; padding-block: 20px; }
+  .footer-inner .handle { order: -1; width: 100%; }
 }
 @media (max-width: 800px) {
   :root { --header: 68px; --gutter: 5.2vw; }
@@ -584,7 +682,14 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .cta-actions { flex-direction: column; gap: 12px; }
   .contacts-section p { font-size: 15px; }
   .footer-inner, .footer-inner .text-link { font-size: 12px; }
-  .footer-inner span { margin: 0 3px; }
+  .footer-inner p span { margin: 0 3px; }
+  .locations-grid { grid-template-columns: 1fr; }
+  .location-card + .location-card { margin-top: 14px; }
+  .faq-answer p, .locations-section .section-head p { font-size: 15px; }
+  .handle { width: 100%; column-gap: 14px; }
+  .tg-name { width: 100%; text-align: center; }
+  .copy-btn { grid-template-columns: 0 auto; gap: 0; font-size: 12px; }
+  .copy-btn .icon { display: none; }
   .footer-inner { min-height: 78px; }
 }
 @media (max-width: 380px) {
@@ -593,6 +698,8 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .hero-actions .text-link { font-size: 12px; gap: 2px; }
   .filter-btn { padding-inline: 8px; }
   .footer-inner { font-size: 11px; }
+  .handle { flex-direction: column; }
+  .tg-name { margin-bottom: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
